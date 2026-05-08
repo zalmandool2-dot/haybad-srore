@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAYBAD — Luxury Redefined</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        matte: '#0a0a0a',
+                        matteLight: '#141414',
+                        matteMid: '#1a1a1a',
+                        matteBorder: '#2a2a2a',
+                        gold: '#C9A96E',
+                        goldLight: '#D4BA85',
+                        goldDark: '#A8894F',
+                        goldMuted: 'rgba(201,169,110,0.15)',
+                        goldGlow: 'rgba(201,169,110,0.3)',
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                        elegant: ['Cormorant Garamond', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: #0a0a0a;
+            color: #e5e5e5;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: rgba(201,169,110,0.35);
+            color: #fff;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #C9A96E; border-radius: 3px; }
+
+        .gold-text {
+            background: linear-gradient(135deg, #D4BA85 0%, #C9A96E 40%, #A8894F 70%, #C9A96E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gold-border-subtle {
+            border: 1px solid rgba(201,169,110,0.15);
+        }
+
+        .gold-border-hover {
+            border: 1px solid rgba(201,169,110,0);
+            transition: border-color 0.5s ease;
+        }
+        .gold-border-hover:hover {
+            border-color: rgba(201,169,110,0.4);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,169,110,0.06) 0%, transparent 70%),
+                        radial-gradient(ellipse 40% 50% at 80% 20%, rgba(201,169,110,0.03) 0%, transparent 60%),
+                        linear-gradient(180deg, #0a0a0a 0%, #0e0e0e 100%);
+        }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-up-delay-1 { transition-delay: 0.15s; }
+        .fade-up-delay-2 { transition-delay: 0.3s; }
+        .fade-up-delay-3 { transition-delay: 0.45s; }
+
+        .product-card {
+            background: linear-gradient(165deg, #151515 0%, #111111 50%, #0d0d0d 100%);
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 60px rgba(201,169,110,0.06);
+        }
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .product-image {
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .product-overlay {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 4px 20px rgba(37,211,102,0.25);
+        }
+        .whatsapp-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 35px rgba(37,211,102,0.35);
+        }
+        .whatsapp-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, #C9A96E 0%, #A8894F 100%);
+            color: #0a0a0a;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 4px 20px rgba(201,169,110,0.2);
+        }
+        .gold-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 35px rgba(201,169,110,0.35);
+        }
+
+        .line-reveal {
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .line-reveal.visible {
+            width: 80px;
+        }
+
+        .divider-gold {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(201,169,110,0.3), transparent);
+        }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 1000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 30px rgba(37,211,102,0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: pulse-whatsapp 2.5s infinite;
+        }
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 40px rgba(37,211,102,0.5);
+        }
+
+        @keyframes pulse-whatsapp {
+            0%, 100% { box-shadow: 0 6px 30px rgba(37,211,102,0.4); }
+            50% { box-shadow: 0 6px 30px rgba(37,211,102,0.4), 0 0 0 12px rgba(37,211,102,0.08); }
+        }
+
+        @keyframes float-subtle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float-anim {
+            animation: float-subtle 6s ease-in-out infinite;
+        }
+
+        .marquee-track {
+            display: flex;
+            animation: marquee 30s linear infinite;
+            width: max-content;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .nav-blur {
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(201,169,110,0.06), transparent);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .badge {
+            background: linear-gradient(135deg, rgba(201,169,110,0.2), rgba(201,169,110,0.08));
+            border: 1px solid rgba(201,169,110,0.25);
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 nav-blur bg-matte/80 border-b border-matteBorder/50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-sm border border-gold/40 flex items-center justify-center group-hover:border-gold/80 transition-colors duration-500">
+                        <span class="font-display text-gold text-lg font-bold leading-none">H</span>
+                    </div>
+                    <span class="font-display text-xl tracking-[0.15em] text-white/90 font-semibold">HAYBAD</span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-10">
+                    <a href="#home" class="text-sm tracking-[0.08em] text-white/50 hover:text-gold transition-colors duration-300 font-medium uppercase">Home</a>
+                    <a href="#collection" class="text-sm tracking-[0.08em] text-white/50 hover:text-gold transition-colors duration-300 font-medium uppercase">Collection</a>
+                    <a href="#about" class="text-sm tracking-[0.08em] text-white/50 hover:text-gold transition-colors duration-300 font-medium uppercase">About</a>
+                    <a href="#contact" class="text-sm tracking-[0.08em] text-white/50 hover:text-gold transition-colors duration-300 font-medium uppercase">Contact</a>
+                </div>
+
+                <!-- CTA Desktop -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#collection" class="gold-btn px-6 py-2.5 text-xs tracking-[0.12em] font-semibold uppercase rounded-sm">
+                        Shop Now
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger -->
+                <button id="menuToggle" class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 group">
+                    <span class="w-6 h-px bg-white/70 group-hover:bg-gold transition-all duration-300 origin-center" id="bar1"></span>
+                    <span class="w-4 h-px bg-white/70 group-hover:bg-gold transition-all duration-300 ml-auto" id="bar2"></span>
+                    <span class="w-6 h-px bg-white/70 group-hover:bg-gold transition-all duration-300 origin-center" id="bar3"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-full h-full z-40 bg-matte/98 nav-blur flex flex-col">
+        <div class="flex-1 flex flex-col items-center justify-center gap-8">
+            <a href="#home" class="mobile-nav-link font-display text-3xl text-white/80 hover:text-gold transition-colors duration-300 tracking-wide">Home</a>
+            <a href="#collection" class="mobile-nav-link font-display text-3xl text-white/80 hover:text-gold transition-colors duration-300 tracking-wide">Collection</a>
+            <a href="#about" class="mobile-nav-link font-display text-3xl text-white/80 hover:text-gold transition-colors duration-300 tracking-wide">About</a>
+            <a href="#contact" class="mobile-nav-link font-display text-3xl text-white/80 hover:text-gold transition-colors duration-300 tracking-wide">Contact</a>
+            <div class="mt-6">
+                <a href="#collection" class="mobile-nav-link gold-btn px-8 py-3 text-sm tracking-[0.12em] font-semibold uppercase rounded-sm inline-block">Shop Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center justify-center relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-1/4 left-10 w-px h-32 bg-gradient-to-b from-transparent via-gold/20 to-transparent hidden lg:block"></div>
+        <div class="absolute top-1/3 right-10 w-px h-48 bg-gradient-to-b from-transparent via-gold/15 to-transparent hidden lg:block"></div>
+        <div class="absolute bottom-20 left-1/4 w-64 h-64 rounded-full bg-gold/[0.02] blur-3xl"></div>
+        <div class="absolute top-1/3 right-1/4 w-48 h-48 rounded-full bg-gold/[0.015] blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center relative z-10 pt-20">
+            <!-- Badge -->
+            <div class="fade-up inline-flex items-center gap-2 badge px-5 py-2 rounded-full mb-8">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                <span class="text-xs tracking-[0.15em] text-gold/80 font-medium uppercase">New Collection 2025</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="fade-up fade-up-delay-1 font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold leading-[0.9] tracking-tight mb-8">
+                <span class="block text-white/95">Define</span>
+                <span class="block gold-text mt-2">Your Edge</span>
+            </h1>
+
+            <!-- Subtext -->
+            <p class="fade-up fade-up-delay-2 font-elegant text-lg sm:text-xl md:text-2xl text-white/40 max-w-xl mx-auto leading-relaxed mb-4 tracking-wide">
+                Crafted for the bold. Designed for the distinguished.
+            </p>
+            <p class="fade-up fade-up-delay-2 font-body text-sm text-white/25 max-w-md mx-auto leading-relaxed mb-12">
+                Premium accessories that speak volumes without saying a word. Exclusively from HAYBAD.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="fade-up fade-up-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#collection" class="gold-btn px-10 py-4 text-sm tracking-[0.15em] font-semibold uppercase rounded-sm w-full sm:w-auto text-center">
+                    Explore Collection
+                </a>
+                <a href="https://wa.me/1234567890?text=Hi%20HAYBAD!%20I'm%20interested%20in%20your%20products." target="_blank" class="whatsapp-btn px-10 py-4 text-sm tracking-[0.15em] font-semibold uppercase rounded-sm text-white flex items-center justify-center gap-3 w-full sm:w-auto">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Buy on WhatsApp
+                </a>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="fade-up fade-up-delay-3 mt-20 flex flex-col items-center gap-3">
+                <span class="text-[10px] tracking-[0.3em] text-white/20 uppercase">Scroll</span>
+                <div class="w-px h-10 bg-gradient-to-b from-gold/40 to-transparent animate-pulse"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Banner -->
+    <div class="border-y border-matteBorder/50 py-4 overflow-hidden bg-matteLight/50">
+        <div class="marquee-track">
+            <span class="flex items-center gap-8 px-8">
+                <span class="font-display text-sm tracking-[0.25em] text-white/15 uppercase">Premium Quality</span>
+                <span class="text-gold/30">✦</span>
+                <span class="font-display text-sm tracking-[0.25em] text-white/15 uppercase">Handcrafted</span>
+                <span class="text-gold/30">✦</span>
+                <span class="font-display text-sm tracking-[0.25em] text-white/15 uppercase">Limited Edition</span>
+                <span class="text-gold/30">✦</span>
+                <span class="font-display text-sm tracking-[0.25em] text-white/15 uppercase">Luxury Materials</span>
+                <span class="text-gold/30">✦</span>
+                <span class="font-display text-sm tracking-[0.25em] text-white/15 uppercase">Exclusive Design</span>
+                <span class="text-gold/30">✦</span>
+                <span class="font-display text-sm tracking-[0.25em] text-white/15 uppercase">Worldwide Shipping</span>
+                <span class="text-gold/30">✦</span>
+            </span>
+            <span class="flex items-center gap-8 px-8">
+                <span class="font-display text-sm tracking-[0.25em] text-white/15 uppercase">Premium Quality</span>
+                <span class="text-gold/30">✦</span>
+                <span class="font-display text-sm tracking-[0.25em] text-white/15 uppercase">Handcrafted</span>
+                <span class="text-gold/30">✦</span>
+                <span class="font-display text-sm tracking-[0.25em] text-white/15 uppercase">Limited Edition</span>
+                <span class="text-gold/30">✦</span>
+                <span class="font-display text-sm tracking-[0.25em] text-white/15 uppercase">Luxury Materials</span>
+                <span class="text-gold/30">✦</span>
+                <span class="font-display text-sm tracking-[0.25em] text-white/15 uppercase">Exclusive Design</span>
+                <span class="text-gold/30">✦</span>
+                <span class="font-display text-sm tracking-[0.25em] text-white/15 uppercase">Worldwide Shipping</span>
+                <span class="text-gold/30">✦</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- Product Collection -->
+    <section id="collection" class="py-24 lg:py-36 relative">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-gold/[0.015] rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center mb-16 lg:mb-24">
+                <div class="fade-up flex items-center justify-center gap-4 mb-6">
+                    <div class="line-reveal h-px bg-gradient-to-r from-transparent to-gold/40"></div>
+                    <span class="text-xs tracking-[0.25em] text-gold/60 uppercase font-medium">The Collection</span>
+                    <div class="line-reveal h-px bg-gradient-to-l from-transparent to-gold/40"></div>
+                </div>
+                <h2 class="fade-up fade-up-delay-1 font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white/90 tracking-tight">
+                    Curated <span class="gold-text">Excellence</span>
+                </h2>
+                <p class="fade-up fade-up-delay-2 font-body text-sm sm:text-base text-white/30 max-w-lg mx-auto mt-5 leading-relaxed">
+                    Each piece is a statement — meticulously designed for those who refuse to blend in.
+                </p>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+
+                <!-- Product 1 -->
+                <div class="fade-up product-card gold-border-hover rounded-lg overflow-hidden group">
+                    <div class="relative aspect-[3/4] overflow-hidden">
+                        <img src="https://picsum.photos/seed/haybad-watch/600/800.jpg" alt="HAYBAD Sovereign Timepiece" class="product-image w-full h-full object-cover">
+                        <div class="product-overlay absolute inset-0 flex items-end justify-center pb-8">
+                            <button onclick="openWhatsApp('Sovereign Timepiece', '$1,299')" class="whatsapp-btn px-6 py-3 text-xs tracking-[0.12em] font-semibold uppercase rounded-sm text-white flex items-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                Buy on WhatsApp
+                            </button>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="badge px-3 py-1.5 rounded-sm text-[10px] tracking-[0.15em] text-gold/90 uppercase font-semibold">New</span>
+                        </div>
+                    </div>
+                    <div class="p-6 lg:p-8">
+                        <div class="flex items-start justify-between gap-4 mb-3">
+                            <div>
+                                <h3 class="font-display text-lg lg:text-xl text-white/90 font-semibold tracking-wide">Sovereign Timepiece</h3>
+                                <p class="text-xs text-white/25 mt-1 tracking-wide">Matte Black · Gold Accent</p>
+                            </div>
+                            <span class="gold-text font-display text-lg font-bold whitespace-nowrap">$1,299</span>
+                        </div>
+                        <p class="text-xs text-white/30 leading-relaxed">Swiss movement, sapphire crystal, 316L stainless steel with PVD coating. Limited to 500 pieces.</p>
+                        <div class="divider-gold mt-5 mb-5"></div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-gold/50"></span>
+                                <span class="text-[10px] text-white/25 tracking-[0.1em] uppercase">In Stock</span>
+                            </div>
+                            <button onclick="openWhatsApp('Sovereign Timepiece', '$1,299')" class="text-xs tracking-[0.1em] text-gold/60 hover:text-gold transition-colors duration-300 uppercase font-medium flex items-center gap-1">
+                                Details
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 (Featured) -->
+                <div class="fade-up fade-up-delay-1 product-card rounded-lg overflow-hidden group relative shimmer md:-mt-4 md:mb-4" style="border: 1px solid rgba(201,169,110,0.25);">
+                    <div class="relative aspect-[3/4] overflow-hidden">
+                        <img src="https://picsum.photos/seed/haybad-ring/600/800.jpg" alt="HAYBAD Monarch Ring" class="product-image w-full h-full object-cover">
+                        <div class="product-overlay absolute inset-0 flex items-end justify-center pb-8">
+                            <button onclick="openWhatsApp('Monarch Ring', '$849')" class="whatsapp-btn px-6 py-3 text-xs tracking-[0.12em] font-semibold uppercase rounded-sm text-white flex items-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                Buy on WhatsApp
+                            </button>
+                        </div>
+                        <div class="absolute top-4 left-4 flex flex-col gap-2">
+                            <span class="px-3 py-1.5 rounded-sm text-[10px] tracking-[0.15em] text-matte uppercase font-bold bg-gold">Bestseller</span>
+                        </div>
+                    </div>
+                    <div class="p-6 lg:p-8">
+                        <div class="flex items-start justify-between gap-4 mb-3">
+                            <div>
+                                <h3 class="font-display text-lg lg:text-xl text-white/90 font-semibold tracking-wide">Monarch Ring</h3>
+                                <p class="text-xs text-white/25 mt-1 tracking-wide">18K Gold · Black Onyx</p>
+                            </div>
+                            <span class="gold-text font-display text-lg font-bold whitespace-nowrap">$849</span>
+                        </div>
+                        <p class="text-xs text-white/30 leading-relaxed">Hand-polished 18K gold with genuine black onyx inlay. Each ring is individually numbered and certified.</p>
+                        <div class="divider-gold mt-5 mb-5"></div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-gold/50"></span>
+                                <span class="text-[10px] text-white/25 tracking-[0.1em] uppercase">Only 12 Left</span>
+                            </div>
+                            <button onclick="openWhatsApp('Monarch Ring', '$849')" class="text-xs tracking-[0.1em] text-gold/60 hover:text-gold transition-colors duration-300 uppercase font-medium flex items-center gap-1">
+                                Details
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="fade-up fade-up-delay-2 product-card gold-border-hover rounded-lg overflow-hidden group">
+                    <div class="relative aspect-[3/4] overflow-hidden">
+                        <img src="https://picsum.photos/seed/haybad-bracelet/600/800.jpg" alt="HAYBAD Titan Bracelet" class="product-image w-full h-full object-cover">
+                        <div class="product-overlay absolute inset-0 flex items-end justify-center pb-8">
+                            <button onclick="openWhatsApp('Titan Bracelet', '$599')" class="whatsapp-btn px-6 py-3 text-xs tracking-[0.12em] font-semibold uppercase rounded-sm text-white flex items-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                Buy on WhatsApp
+                            </button>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="badge px-3 py-1.5 rounded-sm text-[10px] tracking-[0.15em] text-gold/90 uppercase font-semibold">Limited</span>
+                        </div>
+                    </div>
+                    <div class="p-6 lg:p-8">
+                        <div class="flex items-start justify-between gap-4 mb-3">
+                            <div>
+                                <h3 class="font-display text-lg lg:text-xl text-white/90 font-semibold tracking-wide">Titan Bracelet</h3>
+                                <p class="text-xs text-white/25 mt-1 tracking-wide">Brushed Titanium · Gold Clasp</p>
+                            </div>
+                            <span class="gold-text font-display text-lg font-bold whitespace-nowrap">$599</span>
+                        </div>
+                        <p class="text-xs text-white/30 leading-relaxed">Grade 5 titanium links with custom gold deployment clasp. Hypoallergenic, feather-light, indestructible.</p>
+                        <div class="divider-gold mt-5 mb-5"></div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-gold/50"></span>
+                                <span class="text-[10px] text-white/25 tracking-[0.1em] uppercase">In Stock</span>
+                            </div>
+                            <button onclick="openWhatsApp('Titan Bracelet', '$599')" class="text-xs tracking-[0.1em] text-gold/60 hover:text-gold transition-colors duration-300 uppercase font-medium flex items-center gap-1">
+                                Details
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom CTA -->
+            <div class="fade-up text-center mt-16 lg:mt-24">
+                <a href="https://wa.me/1234567890?text=Hi%20HAYBAD!%20I'd%20like%20to%20see%20your%20full%20collection." target="_blank" class="whatsapp-btn inline-flex items-center gap-3 px-10 py-4 text-sm tracking-[0.12em] font-semibold uppercase rounded-sm text-white">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    View Full Collection on WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Trust Section -->
+    <section id="about" class="py-24 lg:py-32 relative">
+        <div class="divider-gold mb-24"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <!-- Left: Text -->
+                <div>
+                    <div class="fade-up flex items-center gap-4 mb-6">
+                        <div class="line-reveal h-px bg-gradient-to-r from-gold/40 to-transparent"></div>
+                        <span class="text-xs tracking-[0.25em] text-gold/60 uppercase font-medium">Our Philosophy</span>
+                    </div>
+                    <h2 class="fade-up fade-up-delay-1 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white/90 tracking-tight leading-tight mb-6">
+                        Not Just Accessories.<br>
+                        <span class="gold-text">Statements.</span>
+                    </h2>
+                    <p class="fade-up fade-up-delay-2 text-sm text-white/30 leading-relaxed mb-8">
+                        HAYBAD was born from a belief that true luxury lies in restraint. Every piece we create strips away the unnecessary, leaving only what matters — impeccable craftsmanship, premium materials, and design that commands attention without demanding it.
+                    </p>
+                    <p class="fade-up fade-up-delay-2 text-sm text-white/30 leading-relaxed mb-10">
+                        We work with master artisans across three continents, sourcing only the finest materials. From Swiss movements to Japanese titanium, every component is chosen with purpose.
+                    </p>
+
+                    <!-- Stats -->
+                    <div class="fade-up fade-up-delay-3 grid grid-cols-3 gap-6">
+                        <div>
+                            <span class="font-display text-2xl lg:text-3xl font-bold gold-text">500+</span>
+                            <p class="text-[10px] text-white/25 tracking-[0.1em] uppercase mt-1">Pieces Sold</p>
+                        </div>
+                        <div>
+                            <span class="font-display text-2xl lg:text-3xl font-bold gold-text">12</span>
+                            <p class="text-[10px] text-white/25 tracking-[0.1em] uppercase mt-1">Countries</p>
+                        </div>
+                        <div>
+                            <span class="font-display text-2xl lg:text-3xl font-bold gold-text">4.9</span>
+                            <p class="text-[10px] text-white/25 tracking-[0.1em] uppercase mt-1">Rating</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Image Composition -->
+                <div class="fade-up fade-up-delay-2 relative">
+                    <div class="relative">
+                        <div class="aspect-[4/5] rounded-lg overflow-hidden gold-border-subtle">
+                            <img src="https://picsum.photos/seed/haybad-craft/600/750.jpg" alt="HAYBAD Craftsmanship" class="w-full h-full object-cover">
+                        </div>
+                        <!-- Floating accent card -->
+                        <div class="absolute -bottom-6 -left-6 bg-matteLight/95 nav-blur gold-border-subtle rounded-lg p-5 float-anim">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-white/80 font-medium">Certified Authentic</p>
+                                    <p class="text-[10px] text-white/30">With every purchase</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Gold corner accent -->
+                        <div class="absolute -top-3 -right-3 w-16 h-16 border-t border-r border-gold/20 rounded-tr-lg pointer-events-none"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Strip -->
+    <section class="py-20 lg:py-24 bg-matteLight/30 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-matte via-transparent to-matte pointer-events-none z-10"></div>
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center relative z-20">
+            <div class="fade-up">
+                <svg class="mx-auto mb-6" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(201,169,110,0.3)" stroke-width="1"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+                <blockquote class="font-elegant text-xl sm:text-2xl lg:text-3xl text-white/60 leading-relaxed italic">
+                    "HAYBAD doesn't just sell accessories — they sell confidence. The Monarch Ring is a masterpiece."
+                </blockquote>
+                <div class="mt-6 flex items-center justify-center gap-3">
+                    <div class="w-8 h-px bg-gold/30"></div>
+                    <span class="text-xs tracking-[0.2em] text-gold/50 uppercase">A.R. — Dubai</span>
+                    <div class="w-8 h-px bg-gold/30"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / CTA Section -->
+    <section id="contact" class="py-24 lg:py-36 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-gold/[0.02] to-transparent pointer-events-none"></div>
+        <div class="max-w-3xl mx-auto px-6 lg:px-8 text-center relative z-10">
+            <div class="fade-up flex items-center justify-center gap-4 mb-6">
+                <div class="line-reveal h-px bg-gradient-to-r from-transparent to-gold/40"></div>
+                <span class="text-xs tracking-[0.25em] text-gold/60 uppercase font-medium">Get in Touch</span>
+                <div class="line-reveal h-px bg-gradient-to-l from-transparent to-gold/40"></div>
+            </div>
+            <h2 class="fade-up fade-up-delay-1 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white/90 tracking-tight mb-6">
+                Ready to <span class="gold-text">Elevate</span>?
+            </h2>
+            <p class="fade-up fade-up-delay-2 text-sm text-white/30 max-w-md mx-auto leading-relaxed mb-12">
+                Skip the checkout. Connect with us directly on WhatsApp for personalized service, custom orders, and exclusive deals.
+            </p>
+
+            <!-- WhatsApp CTA Card -->
+            <div class="fade-up fade-up-delay-3 bg-matteLight/50 gold-border-subtle rounded-lg p-8 lg:p-12 shimmer">
+                <div class="flex flex-col items-center gap-6">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#25D366]/20 to-[#128C7E]/10 flex items-center justify-center border border-[#25D366]/20">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-xl text-white/90 font-semibold mb-2">Message Us on WhatsApp</h3>
+                        <p class="text-xs text-white/30 leading-relaxed">Instant replies · Custom orders · Exclusive pricing</p>
+                    </div>
+                    <a href="https://wa.me/1234567890?text=Hi%20HAYBAD!%20I'm%20interested%20in%20your%20products." target="_blank" class="whatsapp-btn px-12 py-4 text-sm tracking-[0.15em] font-semibold uppercase rounded-sm text-white flex items-center gap-3 w-full sm:w-auto justify-center">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Buy on WhatsApp
+                    </a>
+                    <p class="text-[10px] text-white/15 mt-2">Typically replies within minutes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-matteBorder/50 py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-16 mb-12">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 rounded-sm border border-gold/30 flex items-center justify-center">
+                            <span class="font-display text-gold text-base font-bold leading-none">H</span>
+                        </div>
+                        <span class="font-display text-lg tracking-[0.15em] text-white/80 font-semibold">HAYBAD</span>
+                    </div>
+                    <p class="text-xs text-white/20 leading-relaxed max-w-xs">
+                        Luxury accessories for the modern individual. Crafted with intention, worn with confidence.
+                    </p>
+                </div>
+
+                <!-- Links -->
+                <div class="flex gap-16">
+                    <div>
+                        <h4 class="text-[10px] tracking-[0.2em] text-white/40 uppercase font-semibold mb-4">Navigate</h4>
+                        <ul class="space-y-2.5">
+                            <li><a href="#home" class="text-xs text-white/20 hover:text-gold transition-colors duration-300">Home</a></li>
+                            <li><a href="#collection" class="text-xs text-white/20 hover:text-gold transition-colors duration-300">Collection</a></li>
+                            <li><a href="#about" class="text-xs text-white/20 hover:text-gold transition-colors duration-300">About</a></li>
+                            <li><a href="#contact" class="text-xs text-white/20 hover:text-gold transition-colors duration-300">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-[10px] tracking-[0.2em] text-white/40 uppercase font-semibold mb-4">Support</h4>
+                        <ul class="space-y-2.5">
+                            <li><a href="#" class="text-xs text-white/20 hover:text-gold transition-colors duration-300">Shipping</a></li>
+                            <li><a href="#" class="text-xs text-white/20 hover:text-gold transition-colors duration-300">Returns</a></li>
+                            <li><a href="#" class="text-xs text-white/20 hover:text-gold transition-colors duration-300">Size Guide</a></li>
+                            <li><a href="#" class="text-xs text-white/20 hover:text-gold transition-colors duration-300">FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Social -->
+                <div class="md:text-right">
+                    <h4 class="text-[10px] tracking-[0.2em] text-white/40 uppercase font-semibold mb-4">Follow Us</h4>
+                    <div class="flex md:justify-end gap-4">
+                        <a href="#" class="w-9 h-9 rounded-sm border border-matteBorder hover:border-gold/30 flex items-center justify-center transition-all duration-300 group">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/25 group-hover:text-gold transition-colors"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-sm border border-matteBorder hover:border-gold/30 flex items-center justify-center transition-all duration-300 group">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/25 group-hover:text-gold transition-colors"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-sm border border-matteBorder hover:border-gold/30 flex items-center justify-center transition-all duration-300 group">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/25 group-hover:text-gold transition-colors"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider-gold mb-8"></div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-[10px] text-white/15 tracking-[0.1em]">© 2025 HAYBAD. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-[10px] text-white/15 hover:text-gold/40 transition-colors tracking-[0.05em]">Privacy Policy</a>
+                    <a href="#" class="text-[10px] text-white/15 hover:text-gold/40 transition-colors tracking-[0.05em]">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/1234567890?text=Hi%20HAYBAD!" target="_blank" class="floating-whatsapp" aria-label="Chat on WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-28 right-6 z-[1001] transform translate-y-4 opacity-0 transition-all duration-500 pointer-events-none">
+        <div class="bg-matteLight/95 nav-blur gold-border-subtle rounded-lg px-5 py-3 flex items-center gap-3 shadow-2xl">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span class="text-xs text-white/70" id="toastMessage">Redirecting to WhatsApp...</span>
+        </div>
+    </div>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -60px 0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up, .line-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+        let menuOpen = false;
+
+        menuToggle.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('open');
+
+            if (menuOpen) {
+                bar1.style.transform = 'rotate(45deg) translateY(4px)';
+                bar2.style.opacity = '0';
+                bar3.style.transform = 'rotate(-45deg) translateY(-4px)';
+                document.body.style.overflow = 'hidden';
+            } else {
+                bar1.style.transform = '';
+                bar2.style.opacity = '1';
+                bar3.style.transform = '';
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                mobileMenu.classList.remove('open');
+                bar1.style.transform = '';
+                bar2.style.opacity = '1';
+                bar3.style.transform = '';
+                document.body.style.overflow = '';
+            });
+        });
+
+        // WhatsApp function with toast
+        function openWhatsApp(productName, price) {
+            const message = encodeURIComponent(`Hi HAYBAD! I'm interested in the ${productName} (${price}). Can you share more details?`);
+            showToast(`Opening WhatsApp for ${productName}...`);
+            setTimeout(() => {
+                window.open(`https://wa.me/1234567890?text=${message}`, '_blank');
+            }, 600);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.style.transform = 'translateY(0)';
+            toast.style.opacity = '1';
+            toast.style.pointerEvents = 'auto';
+
+            setTimeout(() => {
+                toast.style.transform = 'translateY(4px)';
+                toast.style.opacity = '0';
+                toast.style.pointerEvents = 'none';
+            }, 3000);
+        }
+
+        // Navbar background on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.borderBottomColor = 'rgba(201,169,110,0.08)';
+                nav.style.background = 'rgba(10,10,10,0.95)';
+            } else {
+                nav.style.borderBottomColor = 'rgba(42,42,42,0.5)';
+                nav.style.background = 'rgba(10,10,10,0.8)';
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
